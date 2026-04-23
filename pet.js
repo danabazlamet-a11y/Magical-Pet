@@ -5,7 +5,7 @@ const form = document.getElementById("petForm");
 
 let currentEditId = null;
 
-// GET - fetch pets
+
 async function fetchpets() {
   try {
     const response = await fetch(API_URL);
@@ -21,7 +21,7 @@ async function fetchpets() {
 
 fetchpets();
 
-// Render card
+
 function renderPet(pet) {
   const div = document.createElement("div");
   div.className = "pet-card";
@@ -37,7 +37,7 @@ function renderPet(pet) {
 
   petContainer.appendChild(div);
 
-  // DELETE
+ 
   const deleteBtn = div.querySelector(".delete-btn");
   deleteBtn.addEventListener("click", async () => {
     const confirmDelete = confirm("Are you sure you want to delete this pet?");
@@ -57,7 +57,7 @@ function renderPet(pet) {
     }
   });
 
-  // EDIT (optional)
+  
   const editBtn = div.querySelector(".edit-btn");
   editBtn.addEventListener("click", () => {
     document.getElementById("petName").value = pet.name;
@@ -69,7 +69,7 @@ function renderPet(pet) {
   });
 }
 
-// CREATE / UPDATE
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -82,7 +82,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     if (currentEditId) {
-      // UPDATE
+   
       const response = await fetch(`${API_URL}/${currentEditId}`, {
         method: "PUT",
         headers: {
@@ -98,7 +98,7 @@ form.addEventListener("submit", async (e) => {
       }
 
     } else {
-      // CREATE
+   
       const response = await fetch(API_URL, {
         method: "POST",
         headers: {
